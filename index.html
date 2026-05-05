@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="安心药盒是用于监控老年人服药情况并连接智能药盒的应用原型。" />
+    <title>安心药盒 | 老年人服药监控</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero-card">
+        <nav class="topbar" aria-label="应用导航">
+          <div class="brand">
+            <span class="brand-icon">💊</span>
+            <span>安心药盒</span>
+          </div>
+          <button class="device-pill online" id="connectionToggle" type="button">
+            <span aria-hidden="true">📶</span>
+            <span id="connectionText">智能药盒在线</span>
+          </button>
+        </nav>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">适合独居老人 · 家属远程守护 · 智能药盒联动</p>
+            <h1>把每一次服药，都变成家人看得见的安心。</h1>
+            <p class="hero-description">
+              通过智能药盒格口传感器、手机提醒和家属通知，实时追踪老人是否按时取药，并在漏服风险出现时自动升级提醒。
+            </p>
+            <div class="hero-actions">
+              <button class="primary-action" type="button">＋ 添加服药计划</button>
+              <button class="secondary-action" type="button">查看设备接入方案 ›</button>
+            </div>
+          </div>
+
+          <div class="phone-preview" aria-label="老人服药监控面板">
+            <div class="phone-speaker"></div>
+            <div class="today-card">
+              <span>今日服药完成率</span>
+              <strong id="completionRate">25%</strong>
+              <div class="progress-bar"><span id="completionBar" style="width: 25%"></span></div>
+            </div>
+            <div class="guardian-card">
+              <span class="guardian-icon">❤️</span>
+              <div>
+                <b>李阿姨</b>
+                <span>血压药计划正常，午间药待确认</span>
+              </div>
+            </div>
+            <div class="alert-card hidden" id="careAlert">⚠️ 已通知女儿：午间药疑似漏服</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-grid" aria-label="服药监控仪表盘">
+        <article class="panel status-panel">
+          <div class="panel-title">
+            <span class="panel-icon">🗓️</span>
+            <div>
+              <h2>今日服药计划</h2>
+              <p>点击模拟药盒开盖记录或漏服升级</p>
+            </div>
+          </div>
+
+          <div class="schedule-list" id="scheduleList"></div>
+        </article>
+
+        <aside class="panel device-panel">
+          <div class="panel-title compact">
+            <span class="panel-icon">🛡️</span>
+            <h2>药盒连接</h2>
+          </div>
+          <div class="device-visual" aria-label="智能药盒格口状态">
+            <div class="box-lid">Smart Pill Box</div>
+            <div class="slots">
+              <span>A1</span>
+              <span class="active-slot">B2</span>
+              <span>C3</span>
+              <span>D4</span>
+            </div>
+          </div>
+          <ul class="device-metrics">
+            <li>📱 家属 App：已同步</li>
+            <li>🔔 语音提醒：12:25 已播放</li>
+            <li>✅ 传感器：格口开合正常</li>
+          </ul>
+        </aside>
+
+        <article class="panel insights-panel" aria-label="服药统计">
+          <div class="insight-card blue">
+            <span>今日已服</span>
+            <strong id="takenCount">1/4</strong>
+            <p>自动保存服药时间，便于复诊回顾。</p>
+          </div>
+          <div class="insight-card amber">
+            <span>待处理提醒</span>
+            <strong id="pendingCount">1</strong>
+            <p>超过宽限时间后，通知家属电话确认。</p>
+          </div>
+          <div class="insight-card green">
+            <span>连续守护</span>
+            <strong>28 天</strong>
+            <p>支持慢病药、保健品和临时处方。</p>
+          </div>
+        </article>
+
+        <article class="panel activity-panel">
+          <div class="panel-title compact">
+            <span class="panel-icon">🔗</span>
+            <h2>设备事件流</h2>
+          </div>
+          <div class="timeline">
+            <div class="event"><span></span><p>07:34 A1 格口开启，已记录降压药服用</p></div>
+            <div class="event"><span></span><p>10:12 药盒电量 82%，网络稳定</p></div>
+            <div class="event"><span></span><p>12:25 已向老人手机推送午间提醒</p></div>
+            <div class="event"><span></span><p>12:35 若未开盒，将自动通知家属确认</p></div>
+          </div>
+        </article>
+      </section>
+    </main>
+    <script src="src/main.js"></script>
+  </body>
+</html>
