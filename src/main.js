@@ -20,6 +20,25 @@ const pendingCount = document.querySelector('#pendingCount');
 const careAlert = document.querySelector('#careAlert');
 const connectionToggle = document.querySelector('#connectionToggle');
 const connectionText = document.querySelector('#connectionText');
+const selectedChannelTitle = document.querySelector('#selectedChannelTitle');
+const selectedChannelCopy = document.querySelector('#selectedChannelCopy');
+const connectionCards = document.querySelectorAll('.connection-card');
+
+
+const connectionCopy = {
+  wifi: {
+    title: 'Wi‑Fi 药盒 + MQTT/HTTPS',
+    copy: '第一版前端按云端设备接入来设计：药盒上报开盖/关盖/格口/电量事件，后端判断是否按时服药，再推送给老人和家属。',
+  },
+  ble: {
+    title: '蓝牙 BLE + 手机网关',
+    copy: '适合低成本原型：药盒先连老人手机，手机负责同步云端；但要注意手机不在附近、系统杀后台或蓝牙断开时会影响实时性。',
+  },
+  cellular: {
+    title: 'NB‑IoT/4G 药盒',
+    copy: '适合更可靠的独立联网版本：药盒不依赖手机和家庭 Wi‑Fi，但需要考虑模组、电池、流量卡和运营维护成本。',
+  },
+};
 
 function renderSchedule() {
   scheduleList.innerHTML = schedule
@@ -91,6 +110,18 @@ connectionToggle.addEventListener('click', () => {
   connectionToggle.classList.toggle('offline', !isOnline);
   connectionToggle.firstElementChild.textContent = isOnline ? '📶' : '🔵';
   connectionText.textContent = isOnline ? '智能药盒在线' : '等待重新连接';
+});
+
+connectionCards.forEach((card) => {
+  card.addEventListener('click', () => {
+    const channel = connectionCopy[card.dataset.channel];
+    if (!channel) return;
+
+    connectionCards.forEach((item) => item.classList.remove('recommended'));
+    card.classList.add('recommended');
+    selectedChannelTitle.textContent = channel.title;
+    selectedChannelCopy.textContent = channel.copy;
+  });
 });
 
 renderSchedule();

@@ -30,7 +30,7 @@
             </p>
             <div class="hero-actions">
               <button class="primary-action" type="button">＋ 添加服药计划</button>
-              <button class="secondary-action" type="button">查看设备接入方案 ›</button>
+              <a class="secondary-action" href="#connectionPlan">查看设备接入方案 ›</a>
             </div>
           </div>
 
@@ -117,6 +117,65 @@
             <div class="event"><span></span><p>12:35 若未开盒，将自动通知家属确认</p></div>
           </div>
         </article>
+      </section>
+
+      <section class="connection-section" id="connectionPlan" aria-label="智能药盒接入方案">
+        <div class="panel-title connection-heading">
+          <span class="panel-icon">📡</span>
+          <div>
+            <h2>药盒连接用什么方式？</h2>
+            <p>前端先按“设备状态 + 服药事件 + 家属通知”搭好，真实药盒接入建议按使用场景选择。</p>
+          </div>
+        </div>
+
+        <div class="connection-layout">
+          <article class="connection-card recommended" data-channel="wifi">
+            <span class="connection-tag">推荐 MVP</span>
+            <h3>Wi‑Fi 药盒 + MQTT/HTTPS</h3>
+            <p>药盒在家中联网，开盖、格口、低电量等事件直接上报云端，App 通过接口或 WebSocket 实时刷新。</p>
+            <ul>
+              <li>适合长期放在家里的智能药盒</li>
+              <li>家属不在身边也能收到漏服提醒</li>
+              <li>后端可统一管理设备、计划和通知</li>
+            </ul>
+          </article>
+
+          <article class="connection-card" data-channel="ble">
+            <span class="connection-tag">低成本</span>
+            <h3>蓝牙 BLE + 手机网关</h3>
+            <p>药盒通过 BLE 和老人手机连接，手机 App 再把服药事件同步到云端。</p>
+            <ul>
+              <li>硬件成本和功耗低</li>
+              <li>依赖老人手机在附近且 App 正常运行</li>
+              <li>适合先做近距离配网、绑定和演示</li>
+            </ul>
+          </article>
+
+          <article class="connection-card" data-channel="cellular">
+            <span class="connection-tag">独立联网</span>
+            <h3>NB‑IoT/4G 药盒</h3>
+            <p>药盒内置蜂窝通信模块，不依赖家庭 Wi‑Fi 或手机，直接把关键事件发到服务端。</p>
+            <ul>
+              <li>适合独居、无稳定 Wi‑Fi 的老人</li>
+              <li>可靠性更好，但硬件和流量成本更高</li>
+              <li>适合量产阶段或高风险人群场景</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="architecture-card">
+          <div>
+            <span class="mini-label">建议先这样做</span>
+            <h3 id="selectedChannelTitle">Wi‑Fi 药盒 + MQTT/HTTPS</h3>
+            <p id="selectedChannelCopy">第一版前端按云端设备接入来设计：药盒上报开盖/关盖/格口/电量事件，后端判断是否按时服药，再推送给老人和家属。</p>
+          </div>
+          <ol class="architecture-flow">
+            <li>药盒传感器记录格口开合</li>
+            <li>设备通过 MQTT/HTTPS 上报事件</li>
+            <li>后端匹配服药计划并判断漏服</li>
+            <li>App 实时展示并通知家属</li>
+          </ol>
+        </div>
       </section>
     </main>
     <script src="src/main.js"></script>
